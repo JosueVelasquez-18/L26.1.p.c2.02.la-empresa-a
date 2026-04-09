@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curso - HTML Plano</title>
+</head>
+
+<body>
+
+  <section id="body">
+    <h2>Aumento de sueldo (HTML Plano)</h2>
+    <button id="body_btNuevoEmpleado">Nuevo Empleado</button>
+    <hr>
+    <div>
+     Nombre del Empleado con Mayor Aumento: <span id="body_lblnombreMayorAumento">0</span>
+    </div>
+    <div>
+     Total de la Nómina Nueva: <span id="body_lbltotalNominaNueva">0</span>
+    </div>
+  </section>
+
+  <section id="empleado" hidden style="margin-top: 20px; border: 1px solid #ccc; padding: 15px; width: 300px;">
+    <h5 id="empleado_lblEmpleado">Procesar Empleado</h5>
+    <div>
+      <label>Nombre:
+        <input type="text" id="empleado_inNombre" placeholder="Juan">
+      </label>
+    </div>
+    <div>
+      <label>Cédula:
+        <input type="number" id="empleado_inCedula" placeholder="Ej: 25123456">
+      </label>
+    </div>
+    <div>
+      <label>Sueldo Actual:
+        <input type="number" id="empleado_inSueldoActual" placeholder="Ej: 20$">
+      </label>
+    </div>
+    <div>
+      <label>Años Trabajando:
+        <input type="number" id="empleado_inAniosTrabajando" placeholder="Ej: 10">
+      </label>
+    </div>
+  
+    <br>
+    <button id="empleado_btCancelar">Cancelar</button>
+    <button id="empleado_btAceptar">Aceptar</button>
+  </section>
+
+  <script type="module">
+    import Cl_cEmpleado from "./dist/controllers/Cl_cEmpleado.js";
+    import Cl_cEmpresa from "./dist/controllers/Cl_cEmpresa.js";
+
+    // Importamos SOLO las vistas planas
+    import Cl_vEmpleadoPlain from "./dist/views/Cl_vEmpleadoPlain.js";
+    import Cl_vEmpresaPlain from "./dist/views/Cl_vEmpresaPlain.js";
+
+    // 1. Instanciamos las vistas
+    const vistaEmpleado = new Cl_vEmpleadoPlain();
+    const vistaEmpresa = new Cl_vEmpresaPlain();
+
+    // 2. Inyectamos las vistas en los controladores (¡La magia ocurre aquí!)
+    const controladorEmpleado = new Cl_cEmpleado(vistaEmpleado);
+    new Cl_cEmpresa(vistaEmpresa, controladorEmpleado);
+  </script>
+</body>
+
+</html>
